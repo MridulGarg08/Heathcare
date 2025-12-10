@@ -36,6 +36,8 @@ backend/
 │── uploads/          # Uploaded files stored here
 │── database.db
 │── ...
+
+
 frontend/
 │── src/
 │   ├── components/
