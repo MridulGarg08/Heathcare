@@ -8,11 +8,9 @@ import fs from 'fs'
 
 
 const app = express();
-// connectdb();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }))
-// app.use(express.static(path.join('uploads')));
 app.use("/uploads", express.static("uploads"));
 
 app.get("/", (req, res) => {
@@ -42,7 +40,6 @@ app.get("/documents", (req, res) => {
             return;
         }
         if (row) {
-            // res.redirect(`http://localhost:5000/${row.filename}`);
             res.json(row)
         }
         else {
@@ -65,8 +62,6 @@ app.get("/documents/:id", (req, res) => {
             return res.status(404).json({ message: 'Item not found' });
 
         }
-        // return res.json(row)
-        // res.redirect(`/uploads/${row.filename}`);
         const filePath = path.join("uploads", row.filename);
         res.download(filePath, row.filename, (err) => {
             if (err) {
@@ -86,11 +81,9 @@ app.delete("/documents/:id", (req, res) => {
 
         const filePath = path.join("uploads", row.filename);
 
-        // 1️⃣ Delete DB Entry
         db.run("DELETE FROM documents WHERE id = ?", [id], function (err) {
             if (err) return res.status(500).json({ error: err.message });
 
-            // 2️⃣ Delete the actual file
             fs.unlink(filePath, (fileErr) => {
                 if (fileErr) {
                     console.error("Error deleting file:", fileErr);

@@ -1,29 +1,5 @@
-// import UploadForm from "./components/UploadForm";
-// import DocumentsList from "./components/DocumentsList";
 import { Toaster, toast } from "react-hot-toast";
 import { useState } from "react";
-
-// export default function App() {
-//   const refresh = () => {
-//     window.location.reload();
-//   };
-
-//   return (
-//     <div className="min-h-screen bg-gray-100 p-6">
-//       <div className="max-w-3xl mx-auto bg-white shadow-md rounded-lg p-6">
-//         <h1 className="text-2xl font-bold text-center mb-6">
-//           Patient Document Portal
-//         </h1>
-
-//         <UploadForm onSuccess={refresh} />
-
-//         <hr className="my-6" />
-
-//         <DocumentsList />
-//       </div>
-//     </div>
-//   );
-// }
 import UploadForm from "./components/UploadForm";
 import DocumentsList from "./components/DocumentsList";
 export default function App() {
@@ -52,7 +28,6 @@ export default function App() {
               onUploadSuccess={() => setRefreshDocs(refreshDocs + 1)}
             />
           )}
-          {/* <p className="text-gray-500 text-sm">We will add upload here soon.</p> */}
         </div>
 
         <hr className="my-6" />
